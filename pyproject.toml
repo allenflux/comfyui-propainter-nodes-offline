@@ -1,0 +1,14 @@
+[project]
+name = "comfyui-propainter-nodes-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI_ProPainter_Nodes with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-propainter-nodes-offline"
+Upstream = "https://github.com/daniabib/ComfyUI_ProPainter_Nodes.git"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI_ProPainter_Nodes (Offline)"
+Icon = ""

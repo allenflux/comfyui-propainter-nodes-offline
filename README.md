@@ -1,25 +1,20 @@
-# ComfyUI ProPainter Nodes
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="ProPainter · 逐帧移除遮挡物并补全视频画面"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
 
 使用 ProPainter 修复视频遮罩内的内容，或向原画面边界之外扩展。适合逐帧移除遮挡物，也适合改变视频构图时补全边缘。
 
-[节点索引](#catalog)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE.txt)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["输入待修复视频帧"] --> B["遮住需要移除的物体"] --> C["运行视频内容修复"] --> D["回放检查帧间连续性"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![输入待修复视频帧 → 遮住需要移除的物体 → 运行视频内容修复 → 回放检查帧间连续性](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.0.3**　·　**2** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-propainter-nodes-offline@1.0.3 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-propainter-nodes-offline@1.0.3 --mode local --no-deps
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -44,15 +39,7 @@ comfy node install comfyui-propainter-nodes-offline@1.0.3 --mode local --no-deps
 
 工作流标识 `ProPainterInpaint`　·　菜单 `ProPainter`
 
-```mermaid
-flowchart LR
-    N["ProPainter Inpainting"]
-    A["image · IMAGE<br/>mask · MASK<br/>width · INT<br/>height · INT<br/>另有 7 项"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>FLOW_MASK · MASK<br/>MASK_DILATE · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ProPainter Inpainting · 接线图](docs-cn/art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -77,15 +64,7 @@ flowchart LR
 
 工作流标识 `ProPainterOutpaint`　·　菜单 `ProPainter`
 
-```mermaid
-flowchart LR
-    N["ProPainter Outpainting"]
-    A["image · IMAGE<br/>width · INT<br/>height · INT<br/>width_scale · FLOAT<br/>另有 8 项"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>OUTPAINT_MASK · MASK<br/>output_width · INT<br/>output_height · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ProPainter Outpainting · 接线图](docs-cn/art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -105,6 +84,10 @@ flowchart LR
 | 输出 2 | `OUTPAINT_MASK` | `MASK` | 遮罩 |
 | 输出 3 | `output_width` | `INT` | 整数 |
 | 输出 4 | `output_height` | `INT` | 整数 |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE.txt)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
